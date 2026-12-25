@@ -1,0 +1,20 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-023" http://localhost:3000/api/health
+
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-023
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/json
+Date: Fri, 25 Dec 2026 12:50:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":3,"timestamp":"2026-12-25T12:50:37.696Z","dependencies":{"api":"up"}}
+
+--- Next.js server log (web) ---
+{"level":30,"time":1798203037691,"service":"clinic-web","correlationId":"exam-FA23-BCS-023","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":1798203037696,"service":"clinic-web","correlationId":"exam-FA23-BCS-023","method":"GET","path":"/resources?limit=1","status":200,"durationMs":4,"msg":"booking api called"}
+{"level":30,"time":1798203037696,"service":"clinic-web","correlationId":"exam-FA23-BCS-023","method":"GET","path":"/api/health","status":200,"durationMs":5,"msg":"request completed"}
+
+--- Booking API log (api), same ID passed on ---
+{"level":30,"time":1798203037694,"service":"booking-api","correlationId":"exam-FA23-BCS-023","method":"GET","path":"/api/v1/resources","status":200,"durationMs":2,"msg":"api request completed"}

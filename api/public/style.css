@@ -1,0 +1,33 @@
+:root { --bg: #f4f6fa; --card: #fff; --text: #1d2433; --muted: #667085; --accent: #1f5fbf; --ok: #1a7f37; --bad: #c62828; --warn: #b26a00; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: system-ui, Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--text); }
+header { background: var(--accent); color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+header h1 { font-size: 1.2rem; margin: 0; }
+header small { font-weight: normal; opacity: .8; }
+main { max-width: 1150px; margin: 0 auto; padding: 16px; }
+.card { background: var(--card); border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); overflow-x: auto; }
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+h2 { font-size: 1.05rem; margin-top: 0; }
+form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+#bookingForm { flex-direction: column; align-items: stretch; }
+input, select, button { padding: 7px 10px; border: 1px solid #ccd; border-radius: 5px; font: inherit; }
+button { background: var(--accent); color: #fff; border: none; cursor: pointer; }
+button.secondary { background: #e4e8f0; color: var(--text); }
+button.danger { background: var(--bad); }
+button.ok { background: var(--ok); }
+button.link { background: none; color: var(--accent); padding: 2px 4px; text-decoration: underline; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; }
+td button { padding: 3px 8px; font-size: .8rem; margin-right: 4px; }
+.status { padding: 2px 8px; border-radius: 10px; font-size: .78rem; color: #fff; }
+.status.pending { background: var(--warn); } .status.confirmed { background: var(--accent); }
+.status.completed { background: var(--ok); } .status.cancelled { background: #888; }
+.badge { font-size: .72rem; background: #e4e8f0; padding: 2px 8px; border-radius: 10px; font-weight: normal; }
+.hint { color: var(--muted); font-size: .85rem; }
+#eventLog { list-style: none; padding: 0; margin: 0; max-height: 220px; overflow-y: auto; font-family: Consolas, monospace; font-size: .8rem; }
+#eventLog li { padding: 3px 0; border-bottom: 1px dashed #eee; }
+#availability { font-size: .85rem; margin-top: 8px; }
+#toast { position: fixed; bottom: 16px; right: 16px; background: #222; color: #fff; padding: 10px 14px; border-radius: 6px; max-width: 360px; }
+#toast.error { background: var(--bad); }
